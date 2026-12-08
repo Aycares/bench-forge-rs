@@ -1,0 +1,15 @@
+﻿[package]
+name = "forge-miner"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+forge-core.workspace = true
+tokio.workspace = true
+git2.workspace = true
+octocrab.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tracing.workspace = true

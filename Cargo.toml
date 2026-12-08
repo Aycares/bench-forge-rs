@@ -1,0 +1,53 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "crates/forge-core",
+    "crates/forge-miner",
+    "crates/forge-audit",
+    "crates/forge-docker",
+    "crates/forge-export",
+    "crates/forge-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Ayokunle Adeleye"]
+repository = "https://github.com/Aycares/bench-forge-rs"
+
+[workspace.dependencies]
+tokio = { version = "1.43", features = ["full"] }
+futures-util = "0.3"
+async-trait = "0.1"
+bollard = "0.18"
+tar = "0.4"
+flate2 = "1.0"
+git2 = { version = "0.20", features = ["vendored-libgit2", "vendored-openssl"] }
+octocrab = "0.43"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+minijinja = { version = "2.7", features = ["loader"] }
+unidiff = "0.4"
+regex = "1.11"
+sha2 = "0.10"
+clap = { version = "4.5", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "2.0"
+anyhow = "1.0"
+indicatif = "0.17"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+
+forge-core = { path = "crates/forge-core" }
+forge-miner = { path = "crates/forge-miner" }
+forge-audit = { path = "crates/forge-audit" }
+forge-docker = { path = "crates/forge-docker" }
+forge-export = { path = "crates/forge-export" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

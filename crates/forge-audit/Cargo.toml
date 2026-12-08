@@ -1,0 +1,13 @@
+﻿[package]
+name = "forge-audit"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+forge-core.workspace = true
+regex.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+uuid.workspace = true
